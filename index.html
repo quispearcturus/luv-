@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Diana 💗</title>
+  <style>
+    :root{
+      --bg1:#fff1f5; --bg2:#f5f3ff; --card:#ffffffcc; --ink:#1f2937;
+      --pink:#ff4d8d; --vio:#7c3aed; --shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 20% 10%, var(--bg1), transparent 60%),
+                  radial-gradient(1000px 700px at 90% 20%, var(--bg2), transparent 55%),
+                  linear-gradient(180deg, #fff, #fff);
+      overflow:hidden;
+    }
+    .hearts{position:fixed; inset:0; pointer-events:none; opacity:.35; filter: blur(.2px);}
+    .heart{position:absolute; font-size:18px; animation: floatUp linear infinite; }
+    @keyframes floatUp{
+      from{transform:translateY(40vh) translateX(0) rotate(0deg); opacity:0}
+      10%{opacity:1}
+      to{transform:translateY(-120vh) translateX(60px) rotate(40deg); opacity:0}
+    }
+
+    .card{
+      width:min(720px, 92vw);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:24px;
+      padding:22px 22px 18px;
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .top{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(22px, 4vw, 34px);
+      letter-spacing:.2px;
+    }
+    .badges{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      font-size:14px;
+    }
+    .pill{
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.85);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .emojis{font-size:26px; opacity:.95}
+    .msg{
+      margin:14px 0 10px;
+      line-height:1.55;
+      font-size: clamp(15px, 2.2vw, 17px);
+    }
+    .quote{
+      margin:10px 0 0;
+      padding:12px 14px;
+      border-left:4px solid rgba(255,77,141,.5);
+      background: rgba(255,255,255,.6);
+      border-radius:14px;
+      font-style:italic;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width:680px){ .grid{grid-template-columns:1fr} }
+
+    .mini{
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:18px;
+      padding:14px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.06);
+    }
+    .mini h2{
+      margin:0 0 8px;
+      font-size:16px;
+      opacity:.9;
+    }
+    ul{margin:0; padding-left:18px}
+    li{margin:6px 0}
+
+    .actions{
+      margin-top:16px;
+      display:flex; gap:12px; align-items:center; justify-content:center;
+      position:relative;
+      height:64px;
+    }
+    button{
+      border:0;
+      padding:12px 16px;
+      border-radius:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .08s ease, filter .2s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,.12);
+      min-width: 120px;
+      font-size:16px;
+    }
+    button:active{ transform: scale(.98) }
+    .yes{ background: linear-gradient(135deg, var(--pink), #ff7ab6); color:white; }
+    .no{
+      background: linear-gradient(135deg, #e5e7eb, #f3f4f6);
+      color:#111827;
+      position:absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .footer{
+      margin-top:12px;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      flex-wrap:wrap;
+      font-size:13px;
+      opacity:.8;
+    }
+    .sig{
+      font-weight:700;
+      color: #111827;
+      background: linear-gradient(90deg, rgba(124,58,237,.15), rgba(255,77,141,.15));
+      padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .modal{
+      position:fixed; inset:0; display:none; place-items:center;
+      background: rgba(15,23,42,.35);
+      padding:18px;
+    }
+    .modal .box{
+      width:min(560px, 92vw);
+      background: white;
+      border-radius:22px;
+      padding:18px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.25);
+      border:1px solid rgba(0,0,0,.06);
+      position:relative;
+      overflow:hidden;
+    }
+    .spark{position:absolute; inset:-40px; background:
+      radial-gradient(circle at 20% 30%, rgba(255,77,141,.22), transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(124,58,237,.18), transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(255,182,193,.22), transparent 55%);
+      z-index:0;
+    }
+    .box .content{position:relative; z-index:1}
+    .box h3{margin:0 0 8px; font-size:22px}
+    .box p{margin:8px 0; line-height:1.55}
+    .close{
+      margin-top:12px;
+      width:100%;
+      background: linear-gradient(135deg, var(--vio), #a78bfa);
+      color:white;
+    }
+    .big-emoji{font-size:40px; margin:4px 0 8px}
+    a.small{color:inherit; opacity:.75}
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card" aria-label="Carta para Diana">
+    <div class="top">
+      <h1>Para Diana 💗</h1>
+      <div class="badges">
+        <div class="pill">🦝 mapachitos</div>
+        <div class="pill">🐱 gatitos</div>
+        <div class="pill">💞 corazones</div>
+        <div class="pill">🌙 un poquito de magia</div>
+      </div>
+    </div>
+
+    <p class="msg">
+      Diana, soy <b>Arturo</b>… y vengo con el corazón en la mano.
+      Perdón por las cosas que no he cumplido, por los momentos en los que pude hacerlo mejor
+      y por las veces que no estuve a la altura de lo que siento por ti.
+      Contigo me pasa algo simple y enorme: <b>me siento en calma</b>, como cuando un gatito se acomoda
+      en el lugar exacto y decide que ahí sí, ahí está bien.
+    </p>
+
+    <div class="quote">
+      “A tu lado, mi mente baja el volumen y mi corazón sube la luz.”
+    </div>
+
+    <section class="grid">
+      <div class="mini">
+        <h2>Lo que quiero decirte (sin drama, con verdad):</h2>
+        <ul>
+          <li>Me importas, y me duele cuando te fallo.</li>
+          <li>Quiero escuchar mejor, actuar mejor y ser más constante.</li>
+          <li>Tu presencia me da comodidad bonita: como manta tibia en tarde fría.</li>
+          <li>Me gusta cómo se siente el mundo cuando estás cerca.</li>
+        </ul>
+      </div>
+
+      <div class="mini">
+        <h2>Si tu corazón acepta…</h2>
+        <div class="emojis">🦝🐱💗✨</div>
+        <p style="margin:8px 0 0; line-height:1.5;">
+          Te invito a empezar de nuevo, suavecito, con paciencia,
+          con besitos chiquitos y grandes ganas de hacerlo bien.
+        </p>
+      </div>
+    </section>
+
+    <div class="actions" id="actions">
+      <button class="yes" id="yesBtn">Sí, te perdono 💞</button>
+      <button class="no" id="noBtn" aria-label="No">No 🙈</button>
+    </div>
+
+    <div class="footer">
+      <div class="sig">Con cariño, Arturo 🫶</div>
+      <div><a class="small" href="#" id="shuffle">🔁 Cambiar frase</a></div>
+    </div>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Mensaje final">
+    <div class="box">
+      <div class="spark"></div>
+      <div class="content">
+        <div class="big-emoji">🦝💗🐱</div>
+        <h3>Diana… gracias por quedarte a leerme.</h3>
+        <p>
+          Prometo algo sencillo: <b>poner de mi parte</b>.
+          No con palabras bonitas nada más, sino con detalles reales:
+          más atención, más cumplimiento, más cuidado.
+        </p>
+        <p>
+          Me encanta estar contigo. Me siento cómodo, feliz y tranquilo a tu lado…
+          como mapache con snack, pero elegante. 🦝✨
+        </p>
+        <p style="margin-bottom:0;">
+          ¿Me das la oportunidad de compensarlo con hechos y cariño?
+        </p>
+        <button class="close" id="closeBtn">Ok… ven acá 🫶</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Corazones flotando (liviano)
+    const hearts = document.getElementById('hearts');
+    const heartChars = ["💗","💖","💘","💕","💞","✨"];
+    for (let i=0;i<26;i++){
+      const s = document.createElement('div');
+      s.className = 'heart';
+      s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      s.style.left = (Math.random()*100) + 'vw';
+      s.style.top = (Math.random()*100) + 'vh';
+      s.style.animationDuration = (6 + Math.random()*10) + 's';
+      s.style.animationDelay = (-Math.random()*10) + 's';
+      s.style.fontSize = (14 + Math.random()*18) + 'px';
+      hearts.appendChild(s);
+    }
+
+    // Frases (sin "para siempre")
+    const phrases = [
+      "Contigo respiro distinto: más suave, más tranquilo.",
+      "Me gusta cómo se siente el silencio cuando estás conmigo.",
+      "A tu lado, hasta lo simple se vuelve bonito.",
+      "Tu risa me ordena el día sin pedirme permiso.",
+      "Eres como luz cálida: no encandila, abraza.",
+      "Quiero aprender a cuidarte mejor, con hechos chiquitos pero constantes."
+    ];
+    const quote = document.querySelector('.quote');
+    let p = 0;
+    document.getElementById('shuffle').addEventListener('click', (e)=>{
+      e.preventDefault();
+      p = (p+1) % phrases.length;
+      quote.textContent = "“" + phrases[p] + "”";
+    });
+
+    // Botón NO que se escapa
+    const noBtn = document.getElementById('noBtn');
+    const actions = document.getElementById('actions');
+
+    function dodge(){
+      const box = actions.getBoundingClientRect();
+      const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+      const pad = 6;
+      const x = Math.random() * (box.width - bw - pad*2) + pad;
+      const y = Math.random() * (box.height - bh - pad*2) + pad;
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "none";
+    }
+    // Se mueve al acercarte o intentar clic
+    ["mouseenter","touchstart","pointerenter","mousedown"].forEach(evt=>{
+      noBtn.addEventListener(evt, dodge, {passive:true});
+    });
+    // Primera posición "bonita"
+    setTimeout(dodge, 200);
+
+    // Botón SÍ abre modal
+    const modal = document.getElementById('modal');
+    document.getElementById('yesBtn').addEventListener('click', ()=>{
+      modal.style.display = 'grid';
+    });
+    document.getElementById('closeBtn').addEventListener('click', ()=>{
+      modal.style.display = 'none';
+    });
+    modal.addEventListener('click', (e)=>{
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
